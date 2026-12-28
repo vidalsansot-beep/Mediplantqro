@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto y registro de citas | MedicPlant</title>
+  <meta name="description" content="Registra tu cita o escribe a MedicPlant. Formulario con validación y mapa de ubicación.">
+  <meta name="theme-color" content="#1F4D3A">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- ENCABEZADO -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="MedicPlant, ir al inicio">
+        <img src="images/logo.svg" alt="" width="48" height="48">
+        <div>
+          <h1 class="site-title">MedicPlant</h1>
+          <p class="site-tagline">Medicina tradicional y herbolaria</p>
+        </div>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="nav-toggle-text">Menú</span>
+      </button>
+
+      <nav class="site-nav" aria-label="Principal">
+        <ul id="menu-principal">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="index.html#productos">Productos</a></li>
+          <li><a href="consultorio.html">Consultorio</a></li>
+          <li><a href="multimedia.html">Multimedia</a></li>
+          <li><a href="contacto.html" class="nav-cta" aria-current="page">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- FORMULARIO DE CONTACTO -->
+    <section id="contacto" class="section" aria-labelledby="titulo-contacto">
+      <div class="container contact-grid">
+        <div>
+          <div class="section-head">
+            <h2 id="titulo-contacto">Registro de cita y contacto</h2>
+            <p>Regístrate para agendar una consulta o escríbenos tu duda. Te respondemos en un día hábil. Los campos con asterisco son obligatorios.</p>
+          </div>
+
+          <form id="form-contacto" action="#" method="post" novalidate>
+            <div class="field">
+              <label for="nombre">Nombre completo <span aria-hidden="true">*</span></label>
+              <input type="text" id="nombre" name="nombre" required minlength="3" maxlength="60"
+                     pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ' .\-]{3,60}" autocomplete="name"
+                     aria-describedby="ayuda-nombre error-nombre">
+              <p class="hint" id="ayuda-nombre">Usa solo letras y espacios.</p>
+              <p class="error" id="error-nombre" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="correo">Correo electrónico <span aria-hidden="true">*</span></label>
+              <input type="email" id="correo" name="correo" required maxlength="80" autocomplete="email"
+                     placeholder="nombre@ejemplo.com" aria-describedby="error-correo">
+              <p class="error" id="error-correo" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="telefono">Teléfono a 10 dígitos <span aria-hidden="true">*</span></label>
+              <input type="tel" id="telefono" name="telefono" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10"
+                     autocomplete="tel-national" aria-describedby="ayuda-telefono error-telefono">
+              <p class="hint" id="ayuda-telefono">Solo números, sin espacios ni guiones.</p>
+              <p class="error" id="error-telefono" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="motivo">Motivo de tu registro <span aria-hidden="true">*</span></label>
+              <select id="motivo" name="motivo" required aria-describedby="error-motivo">
+                <option value="">Elige una opción</option>
+                <option>Primera consulta</option>
+                <option>Consulta de seguimiento</option>
+                <option>Orientación sobre uso de plantas</option>
+                <option>Masaje con compresas de hierbas</option>
+                <option>Información de productos</option>
+              </select>
+              <p class="error" id="error-motivo" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="fecha">Fecha preferida de la cita</label>
+              <input type="date" id="fecha" name="fecha" aria-describedby="ayuda-fecha error-fecha">
+              <p class="hint" id="ayuda-fecha">Opcional. De hoy en adelante, de lunes a sábado.</p>
+              <p class="error" id="error-fecha" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="mensaje">Mensaje <span aria-hidden="true">*</span></label>
+              <textarea id="mensaje" name="mensaje" rows="5" required minlength="10" maxlength="500"
+                        aria-describedby="ayuda-mensaje error-mensaje"></textarea>
+              <p class="hint" id="ayuda-mensaje"><span id="contador">0</span> de 500 caracteres. Mínimo 10.</p>
+              <p class="error" id="error-mensaje" role="alert"></p>
+            </div>
+
+            <div class="field field-check">
+              <input type="checkbox" id="aviso" name="aviso" required aria-describedby="error-aviso">
+              <label for="aviso">Acepto que MedicPlant use mis datos solo para responder este registro. <span aria-hidden="true">*</span></label>
+              <p class="error" id="error-aviso" role="alert"></p>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Enviar registro</button>
+            <p id="estado-formulario" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <aside class="contact-card" aria-label="Datos del consultorio">
+          <h3>Visítanos</h3>
+          <address>
+            Calle Hierbabuena 24, Centro<br>
+            Querétaro, Qro., 76000<br>
+            <a href="tel:+524420000000">442 000 0000</a><br>
+            <a href="mailto:hola@medicplant.example">hola@medicplant.example</a>
+          </address>
+          <p class="notice"><strong>Importante.</strong> La medicina tradicional complementa la atención médica, no la sustituye. Si tienes una urgencia, acude a un servicio de salud.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CONTENIDO INCRUSTADO: Google Maps -->
+    <section id="ubicacion" class="section section-tint" aria-labelledby="titulo-ubicacion">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="titulo-ubicacion">Cómo llegar</h2>
+          <p>Ubicación del consultorio en el mapa. El domicilio y el punto del mapa son de ejemplo para esta práctica.</p>
+        </div>
+        <div class="map-wrap">
+          <iframe title="Mapa de Google Maps con la ubicación de MedicPlant en el centro de Querétaro"
+                  src="https://www.google.com/maps?q=Centro+Hist%C3%B3rico+de+Quer%C3%A9taro&amp;output=embed"
+                  width="600" height="400" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <p class="map-link"><a href="https://www.google.com/maps/search/?api=1&amp;query=Centro+Hist%C3%B3rico+de+Quer%C3%A9taro" target="_blank" rel="noopener noreferrer">Abrir en Google Maps<span class="visually-hidden"> (abre en otra pestaña)</span></a></p>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="copyright">&copy; <span id="anio">2026</span> MedicPlant. Todos los derechos reservados.</p>
+
+      <nav aria-label="Redes sociales">
+        <ul class="social">
+          <li>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8s-1.4-.3-2.8-.3c-2.8 0-4.5 1.7-4.5 4.6v2.4H6.7v3.3h2.9V22z"/></svg>
+              <span>Facebook<span class="visually-hidden"> (abre en otra pestaña)</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.2-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>
+              <span>Instagram<span class="visually-hidden"> (abre en otra pestaña)</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>
+              <span>YouTube<span class="visually-hidden"> (abre en otra pestaña)</span></span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+    <script src="js/main.js" defer></script>
+</body>
+</html>

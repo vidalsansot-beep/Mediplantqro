@@ -1,0 +1,44 @@
+<nav class="site-nav" aria-label="Principal">
+  <ul id="menu-principal">
+    <li><a href="index.html" aria-current="page">Inicio</a></li>
+    <li><a href="index.html#productos">Productos</a></li>
+    <li><a href="consultorio.html">Consultorio</a></li>
+    <li><a href="multimedia.html">Multimedia</a></li>
+    <li><a href="contacto.html" class="nav-cta">Contacto</a></li>
+  </ul>
+<div class="field">
+  <label for="telefono">Teléfono a 10 dígitos <span aria-hidden="true">*</span></label>
+  <input type="tel" id="telefono" name="telefono" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10"
+         autocomplete="tel-national" aria-describedby="ayuda-telefono error-telefono">
+  <p class="hint" id="ayuda-telefono">Solo números, sin espacios ni guiones.</p>
+  <p class="error" id="error-telefono" role="alert"></p>
+</div>
+ 
+<div class="field">
+  <label for="motivo">Motivo de tu registro <span aria-hidden="true">*</span></label>
+  <select id="motivo" name="motivo" required aria-describedby="error-motivo">
+    <option value="">Elige una opción</option>
+    <option>Primera consulta</option>
+    <option>Consulta de seguimiento</option>
+    <option>Orientación sobre uso de plantas</option>
+    <option>Masaje con compresas de hierbas</option>
+    <option>Información de productos</option>
+  </select>
+  <p class="error" id="error-motivo" role="alert"></p>
+</div>
+function textoError(campo) {
+  var v = campo.validity;
+  if (v.valueMissing) {
+    return campo.type === 'checkbox'
+      ? 'Marca esta casilla para poder enviar el registro.'
+      : (campo.tagName === 'SELECT' ? 'Elige una opción de la lista.' : 'Este campo es obligatorio.');
+  }
+  if (v.typeMismatch) return 'Escribe un correo válido, por ejemplo nombre@ejemplo.com.';
+  if (v.tooShort) return 'Escribe al menos ' + campo.minLength + ' caracteres. Llevas ' + campo.value.length + '.';
+  if (v.patternMismatch) return campo.type === 'tel' ? 'Escribe tu teléfono con 10 números, sin espacios ni guiones.' : 'Usa solo letras y espacios.';
+  if (v.customError) return 'Los domingos el consultorio está cerrado. Elige de lunes a sábado.';
+  if (v.rangeUnderflow) return 'Elige una fecha de hoy en adelante.';
+  if (v.badInput) return 'La fecha no es válida.';
+  if (v.tooLong) return 'Escribiste demasiado. El máximo es ' + campo.maxLength + ' caracteres.';
+  return '';
+}
